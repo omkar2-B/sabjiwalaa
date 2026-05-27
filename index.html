@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabjiwala - शिवारातून थेट ताटात</title>
+    <meta name="description" content="अस्सल गावरान चव, थेट शेतकऱ्याच्या बांधावरून! कोल्हापूरचा ताजा भाजीपाला आणि फळे आता नवी मुंबईत.">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1b5e20">
+    <link rel="icon" type="image/png" href="https://gavathishetmal.com/assets/img_670175.webp">
+    <link rel="apple-touch-icon" href="https://gavathishetmal.com/assets/img_670175.webp">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1b5e20; --primary-light: #4c8c4a; --primary-dark: #003300;
+            --accent: #bf360c; --accent-light: #f9683a;
+            --bg-main: #fdfdfb; --bg-card: #ffffff;
+            --text-main: #1a1a1a; --text-muted: #5f6368;
+            --border: #e0e0e0; --white: #ffffff;
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+            --radius-sm: 8px; --radius-md: 16px; --radius-lg: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Mukta', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 60px 0; }
+        .header { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border); padding: 12px 0; }
+        .nav-content { display: flex; align-items: center; gap: 40px; }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .brand img { width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--primary); object-fit: cover; }
+        .brand-info h1 { font-size: 1.1rem; color: var(--primary); margin: 0; }
+        .brand-info p { font-size: 0.75rem; color: var(--text-muted); margin: 0; }
+        .search-bar { flex: 1; position: relative; max-width: 500px; }
+        .search-bar input { width: 100%; padding: 10px 20px; padding-left: 45px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: #f1f3f4; transition: var(--transition); }
+        .search-bar i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        .nav-actions { display: flex; align-items: center; gap: 20px; }
+        .action-btn { position: relative; font-size: 1.3rem; color: var(--text-main); cursor: pointer; }
+        .action-btn .badge { position: absolute; top: -8px; right: -8px; background: var(--accent); color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 50%; font-weight: bold; min-width: 18px; text-align: center; }
+        .hero { background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1350&q=80'); background-size: cover; background-position: center; height: 400px; display: flex; align-items: center; color: white; text-align: center; margin-bottom: 40px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+        .hero h2 { font-size: 2.5rem; margin-bottom: 15px; text-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .btn-primary { background: var(--primary); color: white; padding: 14px 32px; border-radius: var(--radius-md); font-weight: 600; display: inline-block; border: none; cursor: pointer; text-decoration: none; transition: var(--transition); }
+        .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+        .category-pills { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 30px; scrollbar-width: none; }
+        .category-pill { padding: 8px 20px; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); white-space: nowrap; cursor: pointer; font-weight: 600; transition: var(--transition); }
+        .category-pill.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 25px; }
+        .product-card { background: var(--bg-card); border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--border); transition: var(--transition); display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .product-image { height: 180px; overflow: hidden; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .product-card:hover img { transform: scale(1.1); }
+        .product-details { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+        .product-name { font-size: 1rem; margin-bottom: 5px; color: var(--text-main); }
+        .product-price { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+        .add-to-cart { width: 100%; padding: 10px; background: #f1f3f4; border: none; border-radius: var(--radius-sm); font-weight: 600; cursor: pointer; transition: var(--transition); margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .add-to-cart:hover { background: var(--primary); color: white; }
+        .cart-drawer { position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100%; background: var(--white); z-index: 2000; box-shadow: var(--shadow-lg); transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; }
+        .cart-drawer.open { right: 0; }
+        .cart-header { padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+        .cart-footer { padding: 20px; border-top: 1px solid var(--border); background: #fafafa; }
+        .cart-total { display: flex; justify-content: space-between; margin-bottom: 15px; font-weight: 700; font-size: 1.2rem; }
+        .btn-checkout { width: 100%; background: var(--primary); color: white; padding: 15px; border-radius: var(--radius-md); text-align: center; font-weight: bold; border: none; cursor: pointer; font-size: 1rem; }
+        @keyframes popIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @media (max-width: 768px) { .search-bar { display: none; } .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; } .hero h2 { font-size: 2rem; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+        @keyframes pulse-ring { 0% { transform: scale(0.95); opacity: 0.5; } 50% { transform: scale(1.05); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.5; } }
+        .delivery-checker-card { background: white; border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: 30px; margin: -40px auto 40px auto; border: 1px solid var(--border); max-width: 800px; position: relative; z-index: 10; text-align: center; }
+        .checker-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 15px; }
+        .checker-pill { padding: 6px 15px; background: #f1f3f4; border: 1px solid #e0e0e0; border-radius: 50px; font-size: 0.85rem; cursor: pointer; transition: var(--transition); font-weight: 600; }
+        .checker-pill:hover { background: var(--primary); color: white; border-color: var(--primary); }
+        .checker-input-wrapper { display: flex; max-width: 500px; margin: 20px auto 0 auto; gap: 10px; }
+        .checker-input-wrapper input { flex: 1; padding: 12px 20px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
+        .checker-input-wrapper input:focus { outline: none; border-color: var(--primary); }
+        .checker-btn { background: var(--primary); color: white; border: none; padding: 12px 25px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition); font-size: 0.95rem; }
+        .checker-btn:hover { background: var(--primary-dark); }
+        .checker-result { margin-top: 20px; padding: 15px; border-radius: 8px; display: none; text-align: center; animation: popIn 0.3s ease-out; }
+        .checker-result.success { display: block; background: #e8f5e9; border: 1px solid #a5d6a7; color: #1b5e20; }
+        .checker-result.error { display: block; background: #fff3e0; border: 1px solid #ffcc80; color: #e65100; }
+    </style>
+</head>
+<body>
+
+    <!-- Delivery Notice Banner -->
+    <div id="delivery-banner" style="background: linear-gradient(135deg, var(--primary) 0%, #2e7d32 100%); color: white; text-align: center; padding: 10px 20px; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; z-index: 1001; position: relative; border-bottom: 2px solid rgba(255,255,255,0.1); box-shadow: var(--shadow-sm);">
+        <i class="fas fa-motorcycle" style="animation: bounce 2s infinite;"></i>
+        <span>📍 आम्ही फक्त <b id="banner-areas-mr" style="color: #ffc107;">उलवे आणि पनवेल</b> परिसरातच डिलिव्हरी करतो! | Delivery only in <b id="banner-areas-en" style="color: #ffc107;">Ulwe & Panvel</b>!</span>
+        <button onclick="document.getElementById('delivery-banner').style.display='none'" style="border: none; background: none; color: white; cursor: pointer; font-size: 1.1rem; margin-left: 15px; opacity: 0.8; transition: 0.2s;" onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.8'">&times;</button>
+    </div>
+
+    <header class="header">
+        <div class="container nav-content" style="display:flex; justify-content:space-between; align-items:center; width:100%;">
+            <div style="display:flex; align-items:center; gap:20px;">
+                <a href="#" class="brand">
+                    <img src="https://gavathishetmal.com/assets/img_670175.webp" alt="Logo">
+                    <div class="brand-info">
+                        <h1>सब्जीवाला</h1>
+                        <p>शिवारातून थेट ताटात ...</p>
+                    </div>
+                </a>
+                
+                <!-- Premium Header Location Trigger -->
+                <div onclick="openLocationModal()" style="display:flex; align-items:center; gap:8px; cursor:pointer; background:#e8f5e9; padding:6px 14px; border-radius:50px; border:1px solid #c8e6c9; font-size:0.85rem; transition:0.3s; margin-left:10px;" onmouseover="this.style.background='#c8e6c9'" onmouseout="this.style.background='#e8f5e9'">
+                    <i class="fas fa-map-marker-alt" style="color:var(--primary); font-size:1rem; animation: bounce 2s infinite;"></i>
+                    <div style="text-align:left;">
+                        <span style="font-size:0.7rem; color:#5f6368; display:block; line-height:1; font-weight:600;">डिलिव्हरी क्षेत्र (Delivery)</span>
+                        <span id="header-selected-location" style="font-weight:700; color:var(--primary); font-size:0.85rem; line-height:1.2;">पत्ता निवडा (Select Location)</span>
+                    </div>
+                    <i class="fas fa-chevron-down" style="font-size:0.75rem; color:#5f6368; margin-left:3px;"></i>
+                </div>
+            </div>
+            
+            <div class="search-bar" style="max-width:350px;">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="काय शोधत आहात?">
+            </div>
+            <div class="nav-actions">
+                <div id="user-auth-section" style="display:flex; align-items:center; gap:15px;">
+                    <button id="header-download-btn" class="btn-primary" style="padding: 8px 16px; font-size: 0.9rem; display: none;">
+                        <i class="fas fa-download"></i> ॲप डाउनलोड
+                    </button>
+                    <div id="header-user-profile" style="display:none; align-items:center; gap:10px; cursor:pointer;" onclick="if(confirm('तुम्हाला लॉग आउट करायचे आहे का? (Do you want to logout?)')) handleLogout()">
+                        <div style="width:35px; height:35px; background:var(--primary); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;" id="header-user-initial">U</div>
+                    </div>
+                    <button id="header-login-btn" class="btn-primary" style="padding: 8px 16px; font-size: 0.9rem; background: var(--accent);" onclick="showAuthModal()">
+                        <i class="fas fa-user"></i> लॉगीन
+                    </button>
+                </div>
+                <div class="action-btn" onclick="toggleCart()">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span class="badge" id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h2>अस्सल गावरान चव,<br>आता आपल्या घरात!</h2>
+            <p>थेट शेतकऱ्याच्या बांधावरून ताज्या आणि नैसर्गिक भाज्या मुंबईत घरपोच.</p>
+            <a href="#products" class="btn-primary">खरेदी करा</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Delivery Checker Widget -->
+        <div class="delivery-checker-card">
+            <h3 style="color: var(--primary); font-size: 1.35rem; margin-bottom: 5px;"><i class="fas fa-map-marker-alt"></i> तुमची डिलिव्हरी तपासा (Check Delivery Availability)</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">आम्ही फक्त मर्यादित भागात डिलिव्हरी करतो. तुम्ही राहता त्या क्षेत्राचे नाव टाकून तपासा:</p>
+            
+            <div class="checker-input-wrapper">
+                <input type="text" id="checker-location" placeholder="उदा. Sector 19, Ulwe किंवा Panvel">
+                <button class="checker-btn" onclick="checkDeliveryAvailability()">तपासा (Check)</button>
+            </div>
+            
+            <div id="checker-quick-pills" class="checker-pills">
+                <span style="font-size: 0.85rem; display: flex; align-items: center; color: var(--text-muted); font-weight: 600;">डिलिव्हरी क्षेत्रे:</span>
+            </div>
+
+            <div id="checker-result" class="checker-result"></div>
+        </div>
+
+        <div id="category-container" class="category-pills"></div>
+        <section id="products">
+            <div id="product-grid" class="product-grid"></div>
+        </section>
+
+        <section class="section" id="about" style="margin-top: 40px; background: var(--primary); color: white; border-radius: var(--radius-lg); padding: 50px 40px;">
+            <h2 style="margin-bottom: 25px; font-size: 2rem;">आमच्याबद्दल</h2>
+            <p id="about-text" style="font-size: 1.1rem; line-height: 1.8; opacity: 0.9; margin-bottom: 30px;">
+                अस्सल गावरान चव, थेट शेतकऱ्याच्या बांधावरून! 'गावठी शेतमाल' हे केवळ एक नाव नसून, कोल्हापूरच्या मातीतील शुद्धता आणि आरोग्याची ती एक खात्री आहे. आजरा, भुदरगड, चंदगड आणि गडहिंग्लज या निसर्गरम्य परिसरातील शेतकऱ्यांच्या कष्टाने पिकलेला 100% नैसर्गिक आणि ताजा शेतमाल आम्ही थेट तुमच्या दारापर्यंत पोहोचवतो.
+            </p>
+            <div style="border-left: 4px solid var(--accent); padding-left: 20px;">
+                <p style="font-weight: 700; font-size: 1.2rem;">श्री. नितीन शिवाजी मळेकर</p>
+                <p style="font-size: 0.9rem; opacity: 0.8;">Founder & CEO, Sabjiwala</p>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="section" style="padding-top: 0;">
+            <h2 style="text-align: center; margin-bottom: 40px; color: var(--primary); font-size: 1.8rem;">ग्राहकांचे अनुभव (Testimonials)</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                <div style="background: white; padding: 25px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid #f0f0f0;">
+                    <div style="color: #ffc107; margin-bottom: 10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p id="t1-text" style="font-style: italic; color: #555; margin-bottom: 15px;">"कोल्हापूरची अस्सल गावरान चव मुंबईत मिळतेय हे पाहून खूप आनंद झाला. मेथी आणि आंबा दोन्ही खूपच ताजे होते!"</p>
+                    <p style="font-weight: 700; color: var(--primary);">— <span id="t1-name">स्नेहा पाटील</span></p>
+                </div>
+                <div style="background: white; padding: 25px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid #f0f0f0;">
+                    <div style="color: #ffc107; margin-bottom: 10px;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <p id="t2-text" style="font-style: italic; color: #555; margin-bottom: 15px;">"काजूगर आणि फणसाची क्वालिटी अप्रतिम आहे. माझ्या पूर्ण कुटुंबाला हे प्रोडक्ट्स खूप आवडले. नक्कीच पुन्हा ऑर्डर देणार!"</p>
+                    <p style="font-weight: 700; color: var(--primary);">— <span id="t2-name">अमित कुलकर्णी</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Support -->
+        <section class="section" style="text-align: center; background: #e8f5e9; border-radius: var(--radius-lg); margin-bottom: 40px; padding: 40px;">
+            <h2 style="color: var(--primary); margin-bottom: 15px;">काही अडचण आहे का?</h2>
+            <p style="color: #666; margin-bottom: 25px;">तुमच्या कोणत्याही प्रश्नासाठी किंवा माहितीसाठी आम्हाला व्हॉट्सॲपवर संपर्क करा.</p>
+            <a href="https://wa.me/918169334905" class="btn-primary" style="background: #25D366;">
+                <i class="fab fa-whatsapp"></i> थेट संपर्क साधा
+            </a>
+        </section>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:5000; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:white; max-width:450px; width:100%; border-radius:var(--radius-md); overflow:hidden; animation: popIn 0.3s ease-out;">
+            <div style="background:var(--primary); color:white; padding:25px; text-align:center;">
+                <h3 style="font-size:1.4rem;">डिलिव्हरी माहिती (Delivery Details)</h3>
+                <p style="font-size:0.85rem; opacity:0.9;">कृपया आपली माहिती भरा जेणेकरून आम्ही संपर्क करू शकू.</p>
+            </div>
+            <div style="padding:30px;">
+                <input type="text" id="cust-name" placeholder="तुमचे पूर्ण नाव" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px;">
+                <input type="text" id="cust-phone" placeholder="मोबाईल नंबर" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px;">
+                
+                <select id="cust-delivery-area" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:1rem; font-family:inherit;" onchange="onCheckoutAreaChange()">
+                    <option value="" disabled selected>तुमचे डिलिव्हरी क्षेत्र निवडा (Select Delivery Area)</option>
+                </select>
+                <div id="checkout-area-warning" style="display:none; background:#fff9e6; border:1px solid #ffeeba; border-radius:8px; padding:10px 15px; font-size:0.85rem; color:#856404; margin-bottom:15px; text-align:left;">
+                    <i class="fas fa-exclamation-triangle"></i> <b>टीप:</b> आम्ही फक्त <span class="active-areas-warning" style="font-weight:700;">उलवे आणि पनवेल</span> मध्ये थेट डिलिव्हरी करतो. इतर भागांसाठी कृपया ऑर्डर करण्यापूर्वी ८१६९३३४९०५ वर व्हॉट्सॲप करा.
+                </div>
+                
+                <textarea id="cust-address" placeholder="डिलिव्हरीचा पूर्ण पत्ता (उदा. फ्लॅट १०२, बिल्डिंग ७, सेक्टर १०)" style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #ddd; border-radius:8px; height:80px; font-family:inherit;"></textarea>
+                
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                    <button class="btn-checkout" onclick="proceedToPayment()" style="width:100%; padding:15px; background: var(--accent);">
+                         पुढे चला (Proceed to Payment)
+                    </button>
+                    <button class="btn-primary" onclick="document.getElementById('checkout-modal').style.display='none'" style="background:#eee; color:#666; padding:12px; box-shadow:none;">रद्द करा</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Picker Modal (Premium Zepto Style) -->
+    <div id="location-modal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:4500; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:white; max-width:450px; width:100%; border-radius:var(--radius-md); overflow:hidden; animation: popIn 0.3s ease-out; position:relative;">
+            <div style="background:linear-gradient(135deg, var(--primary) 0%, #2e7d32 100%); color:white; padding:30px 25px; text-align:center;">
+                <i class="fas fa-map-marker-alt" style="font-size:2.5rem; margin-bottom:12px; color:#ffc107;"></i>
+                <h3 style="font-size:1.35rem; margin-bottom:5px;">डिलिव्हरी लोकेशन निवडा</h3>
+                <p style="font-size:0.85rem; opacity:0.9;">आम्ही थेट तुमच्या घरापर्यंत नैसर्गिक गावठी शेतमाल पोहोचवतो!</p>
+            </div>
+            
+            <div style="padding:25px;">
+                <!-- GPS Detect Option -->
+                <button onclick="detectGPSLocation()" style="width:100%; padding:14px; background:var(--primary); color:white; border:none; border-radius:12px; font-weight:700; font-size:0.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:20px; transition:0.3s; box-shadow:0 4px 10px rgba(27,94,32,0.2);" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'">
+                    <i class="fas fa-crosshairs" style="animation: pulse-ring 1.5s infinite;"></i> 📍 चालू लोकेशन वापरा (Locate Me via GPS)
+                </button>
+                
+                <div style="display:flex; align-items:center; margin-bottom:20px;">
+                    <hr style="flex:1; border:0; border-top:1px solid #eee;">
+                    <span style="font-size:0.8rem; color:#999; padding:0 10px; font-weight:700;">किंवा (OR)</span>
+                    <hr style="flex:1; border:0; border-top:1px solid #eee;">
+                </div>
+                
+                <!-- Pincode Check Option -->
+                <div style="margin-bottom:20px;">
+                    <label style="font-size:0.85rem; font-weight:700; color:#555; display:block; margin-bottom:8px;">पिनकोड टाका (Check by 6-digit Pincode)</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="pincode-input" placeholder="उदा. 410206" maxlength="6" style="flex:1; padding:12px; border:1px solid #ddd; border-radius:8px; font-size:1rem; text-align:center; font-weight:bold; letter-spacing:2px;">
+                        <button onclick="checkPincodeDelivery()" style="background:var(--accent); color:white; border:none; padding:12px 20px; border-radius:8px; font-weight:700; cursor:pointer; transition:0.3s;" onmouseover="this.style.background='#a02e0b'" onmouseout="this.style.background='var(--accent)'">तपासा</button>
+                    </div>
+                </div>
+                
+                <!-- Quick Select Sectors -->
+                <div>
+                    <label style="font-size:0.85rem; font-weight:700; color:#555; display:block; margin-bottom:8px;">डिलिव्हरी उपलब्ध असलेले क्षेत्र निवडा:</label>
+                    <div id="modal-quick-sectors" style="display:flex; flex-wrap:wrap; gap:8px;">
+                        <!-- Populated dynamically in applyConfig -->
+                    </div>
+                </div>
+                
+                <div id="modal-location-status" style="margin-top:20px; padding:12px; border-radius:8px; font-size:0.85rem; display:none; animation:popIn 0.3s ease-out; text-align:center;"></div>
+                
+                <div style="margin-top:25px; display:flex; gap:10px;">
+                    <button onclick="closeLocationModal()" class="btn-primary" style="flex:1; background:#f5f5f5; color:#555; box-shadow:none; padding:12px; text-align:center;">बंद करा</button>
+                </div>
+            </div>
+            
+            <button onclick="closeLocationModal()" style="position:absolute; top:20px; right:20px; border:none; background:none; font-size:1.5rem; cursor:pointer; color:rgba(255,255,255,0.8);" onmouseover="this.style.color='white'">&times;</button>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:6000; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:white; max-width:400px; width:100%; border-radius:var(--radius-md); overflow:hidden; position:relative;">
+            <div style="background:#f8f9fa; padding:20px; border-bottom:1px solid #eee; display:flex; justify-content:space-between; align-items:center;">
+                <div style="display:flex; align-items:center; gap:10px;">
+                    <img src="https://gavathishetmal.com/assets/img_670175.webp" style="width:30px; height:30px; border-radius:50%;">
+                    <h4 style="margin:0; font-size:1.1rem; color:var(--primary);">Payment Gateway</h4>
+                </div>
+                <div style="font-weight:bold; font-size:1.1rem;">₹<span id="pay-amount">0</span></div>
+            </div>
+            
+            <div style="padding:20px;">
+                <p style="font-size:0.9rem; color:#666; margin-bottom:20px;">ऑर्डर पूर्ण करण्यासाठी पेमेंट पद्धत निवडा:</p>
+                
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <div onclick="showUPIDetails()" style="display:flex; align-items:center; gap:15px; padding:15px; border:1px solid #eee; border-radius:12px; cursor:pointer; transition:0.2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='#eee'">
+                        <img src="https://img.icons8.com/color/48/upi.png" style="width:24px;">
+                        <div style="flex:1;">
+                            <p style="margin:0; font-weight:600;">UPI (GPay, PhonePe, Paytm)</p>
+                            <p style="margin:0; font-size:0.75rem; color:#999;">Pay to: 8169334905</p>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color:#ccc;"></i>
+                    </div>
+
+                    <!-- UPI Details Sub-modal (Hidden by default) -->
+                    <div id="upi-details" style="display:none; margin-top:10px; padding:15px; background:#f9f9f9; border-radius:12px; text-align:center; border:1px dashed var(--primary);">
+                        <p style="font-size:0.9rem; font-weight:bold; margin-bottom:10px;">स्कॅन करा किंवा नंबरवर पैसे पाठवा</p>
+                        <img id="upi-qr" src="" style="width:150px; height:150px; margin-bottom:10px; border:5px solid white; box-shadow:var(--shadow-sm);">
+                        <p style="font-size:0.8rem; color:#666; margin-bottom:15px;">UPI ID: <b>8169334905@apl</b></p>
+                        <a id="upi-link" href="#" class="btn-primary" style="font-size:0.85rem; padding:8px 15px; width:100%;">UPI App मध्ये उघडा</a>
+                        <button onclick="selectPayment('upi')" class="btn-primary" style="margin-top:10px; background:var(--accent); width:100%; font-size:0.85rem;">पेमेंट केले आहे (Done)</button>
+                    </div>
+
+                    <div onclick="selectPayment('card')" style="display:flex; align-items:center; gap:15px; padding:15px; border:1px solid #eee; border-radius:12px; cursor:pointer; transition:0.2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='#eee'">
+                        <i class="fas fa-credit-card" style="font-size:1.5rem; color:#3498db;"></i>
+                        <div style="flex:1;">
+                            <p style="margin:0; font-weight:600;">Debit / Credit Card</p>
+                            <p style="margin:0; font-size:0.75rem; color:#999;">Visa, Mastercard, RuPay</p>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color:#ccc;"></i>
+                    </div>
+
+                    <div onclick="selectPayment('cod')" style="display:flex; align-items:center; gap:15px; padding:15px; border:1px solid #eee; border-radius:12px; cursor:pointer; transition:0.2s;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='#eee'">
+                        <i class="fas fa-hand-holding-usd" style="font-size:1.5rem; color:#27ae60;"></i>
+                        <div style="flex:1;">
+                            <p style="margin:0; font-weight:600;">Cash on Delivery</p>
+                            <p style="margin:0; font-size:0.75rem; color:#999;">Pay when you receive</p>
+                        </div>
+                        <i class="fas fa-chevron-right" style="color:#ccc;"></i>
+                    </div>
+                </div>
+
+                <div id="payment-processing" style="display:none; text-align:center; padding:30px 0;">
+                    <i class="fas fa-spinner fa-spin" style="font-size:2rem; color:var(--primary); margin-bottom:15px;"></i>
+                    <p>पेमेंट तपासले जात आहे... (Verifying Payment)</p>
+                </div>
+            </div>
+
+            <div style="background:#fff9e6; padding:12px; text-align:center; font-size:0.8rem; color:#856404;">
+                <i class="fas fa-shield-alt"></i> 100% सुरक्षित पेमेंट (Secure Payment)
+            </div>
+            
+            <button onclick="document.getElementById('payment-modal').style.display='none'" style="position:absolute; top:20px; right:20px; border:none; background:none; font-size:1.2rem; cursor:pointer; color:#999;">&times;</button>
+        </div>
+    </div>
+
+    <!-- Offer Popup -->
+    <div id="offer-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:4000; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:white; max-width:400px; width:100%; border-radius:var(--radius-md); overflow:hidden; position:relative; text-align:center; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+            <div style="background: linear-gradient(135deg, var(--accent) 0%, #d35400 100%); color:white; padding:40px 20px;">
+                <i class="fas fa-gift" style="font-size:3.5rem; margin-bottom:15px;"></i>
+                <h3 style="font-size: 1.5rem;">SUMMER बंपर धमाका!</h3>
+            </div>
+            <div style="padding:35px 30px;">
+                <p id="popup-msg" style="font-size:1.15rem; margin-bottom:30px; white-space:pre-wrap; line-height:1.6;"></p>
+                <button onclick="document.getElementById('offer-modal').style.display='none'" class="btn-primary" style="width:100%; font-size:1.1rem;">धन्यवाद (Great!)</button>
+            </div>
+            <span onclick="document.getElementById('offer-modal').style.display='none'" style="position:absolute; top:15px; right:15px; color:white; cursor:pointer; font-size:1.6rem; opacity: 0.8;">&times;</span>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:6000; align-items:center; justify-content:center; padding:20px;">
+        <div style="background:white; max-width:400px; width:100%; border-radius:var(--radius-md); overflow:hidden; position:relative; animation: popIn 0.3s ease-out;">
+            <div style="background:linear-gradient(135deg, var(--primary) 0%, #2e7d32 100%); color:white; padding:30px 20px; text-align:center;">
+                <img src="https://gavathishetmal.com/assets/img_670175.webp" style="width:60px; height:60px; border-radius:50%; border:2px solid white; margin-bottom:10px;">
+                <h3 style="font-size:1.4rem; margin-bottom:5px;">सब्जीवाला मध्ये स्वागत आहे!</h3>
+                <p style="font-size:0.85rem; opacity:0.9;">पुढे जाण्यासाठी कृपया नाव आणि मोबाईल नंबर भरा</p>
+            </div>
+            <div style="padding:30px;">
+                <div id="auth-step-1">
+                    <input type="text" id="auth-name" placeholder="तुमचे पूर्ण नाव (Full Name)" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ddd; border-radius:8px; font-size:1rem;">
+                    <input type="tel" id="auth-phone" placeholder="मोबाईल नंबर (Mobile Number)" maxlength="10" style="width:100%; padding:12px; margin-bottom:20px; border:1px solid #ddd; border-radius:8px; font-size:1rem;">
+                    <button onclick="window.handleAuthSubmit()" id="auth-send-btn" class="btn-primary" style="width:100%; font-size:1.1rem; padding:12px; margin-bottom:10px;">लॉगीन / साईन अप (Login)</button>
+                </div>
+
+                <p id="auth-error" style="color:#e74c3c; font-size:0.85rem; text-align:center; display:none; margin-top:10px;"></p>
+            </div>
+            <button onclick="closeAuthModal()" id="auth-close-btn" style="position:absolute; top:15px; right:15px; border:none; background:none; color:white; font-size:1.5rem; cursor:pointer; opacity:0.8;">&times;</button>
+        </div>
+    </div>
+
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>माझे ताट (Your Cart)</h3>
+            <i class="fas fa-times" onclick="toggleCart()" style="cursor:pointer; color: #999; font-size: 1.2rem;"></i>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>एकूण (Total):</span>
+                <span>₹<span id="cart-total-amount">0</span></span>
+            </div>
+            <div id="cart-location-notice" style="background:#fff3e0; border:1px solid #ffeeba; padding:10px 15px; border-radius:10px; font-size:0.8rem; color:#856404; display:flex; align-items:center; gap:8px; margin-bottom:15px; text-align:left;">
+                <i class="fas fa-exclamation-triangle" style="font-size:1.1rem; color:#ff9800;"></i>
+                <span id="cart-location-warning-text">कृपया ऑर्डर करण्यासाठी आधी डिलिव्हरी लोकेशन निवडा.</span>
+            </div>
+            <button class="btn-checkout" id="cart-checkout-btn" onclick="checkout()">WhatsApp वर ऑर्डर द्या</button>
+            <button id="pwa-install-btn" class="btn-primary" style="margin-top: 15px; width: 100%; display: none; font-size: 0.9rem;">
+                <i class="fas fa-download"></i> ॲप इन्स्टॉल करा
+            </button>
+        </div>
+    </div>
+
+    <footer style="text-align: center; padding: 40px; color: #999; font-size: 0.9rem; border-top: 1px solid #eee; margin-top: 60px;">
+        <p>&copy; 2026 Sabjiwala. All Rights Reserved.</p>
+        <a href="admin.html" style="color: #eee; font-size: 0.7rem; text-decoration: none; margin-top: 10px; display: inline-block;">Admin Login</a>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+
+
+

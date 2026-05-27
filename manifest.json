@@ -1,0 +1,21 @@
+{
+  "name": "Sabjiwala - Farm to Table",
+  "short_name": "Sabjiwala",
+  "description": "Premium farm-fresh produce delivered from Kolhapur to Mumbai.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#fdfdfb",
+  "theme_color": "#1b5e20",
+  "icons": [
+    {
+      "src": "https://gavathishetmal.com/assets/img_670175.webp",
+      "sizes": "192x192",
+      "type": "image/webp"
+    },
+    {
+      "src": "https://gavathishetmal.com/assets/img_670175.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}
